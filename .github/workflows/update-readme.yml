@@ -1,0 +1,16 @@
+name: Update README
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # every day at midnight
+  workflow_dispatch:
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo content
+        uses: actions/checkout@v4
+      - name: Auto update README
+        run: |
+          echo "README automatically refreshed at $(date)"
